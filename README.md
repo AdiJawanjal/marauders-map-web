@@ -1,2 +1,1 @@
-<<<<<<< Marauders Map.
-=======
+ Marauders Map
