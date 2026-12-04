@@ -1,3 +1,11 @@
+import {
+  playMischiefManagedSound,
+  playSpellRevealSound,
+  startBackgroundMusic,
+  stopBackgroundMusic,
+  syncBackgroundMusic,
+} from './lib/soundEffects.js';
+
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Compass,
