@@ -1,4 +1,32 @@
 let audioCtx = null;
+let bgAudio = null;
+
+export function startBackgroundMusic(enabled = true) {
+  if (typeof window === 'undefined') return;
+  if (!bgAudio) {
+    bgAudio = new Audio('/audio/background-music.mp3');
+    bgAudio.loop = true;
+    bgAudio.volume = 0.35;
+  }
+  bgAudio.muted = !enabled;
+  if (enabled && bgAudio.paused) {
+    bgAudio.play().catch(() => {});
+  }
+}
+
+export function stopBackgroundMusic() {
+  if (!bgAudio) return;
+  bgAudio.pause();
+  bgAudio.currentTime = 0;
+}
+
+export function syncBackgroundMusic(enabled) {
+  if (!bgAudio) return;
+  bgAudio.muted = !enabled;
+  if (enabled && bgAudio.paused) {
+    bgAudio.play().catch(() => {});
+  }
+}
 
 function getAudioCtx() {
   if (typeof window === 'undefined') return null;
