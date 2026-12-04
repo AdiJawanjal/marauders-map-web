@@ -11,6 +11,7 @@ const __dirname = path.dirname(__filename);
 const distDir = path.resolve(__dirname, '../dist');
 
 const PORT = Number(process.env.PORT) || 3001;
+const HOST = process.env.HOST || '0.0.0.0';
 
 const app = express();
 app.use(express.json());
@@ -59,6 +60,6 @@ wss.on('connection', (ws) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`Marauder's Map Wax-Seal relay listening on http://localhost:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`Marauder's Map Wax-Seal relay listening on http://${HOST}:${PORT}`);
 });
