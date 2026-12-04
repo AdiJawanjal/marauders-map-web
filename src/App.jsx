@@ -24,7 +24,13 @@ import {
   sealPayload,
   unsealPayload,
 } from './lib/waxSealCrypto.js';
-import { playMischiefManagedSound, playSpellRevealSound } from './lib/soundEffects.js';
+import {
+  playMischiefManagedSound,
+  playSpellRevealSound,
+  startBackgroundMusic,
+  stopBackgroundMusic,
+  syncBackgroundMusic,
+} from './lib/soundEffects.js';
 
 const STORAGE_PROFILE_KEY = 'marauders_profile_v1';
 const STORAGE_CIRCLE_KEY = 'marauders_circle_v1';
@@ -146,6 +152,12 @@ export default function App() {
   useEffect(() => {
     isSharingRef.current = isSharingLocation;
   }, [isSharingLocation]);
+
+  useEffect(() => {
+    if (isMapOpen) {
+      syncBackgroundMusic(soundEnabled);
+    }
+  }, [soundEnabled, isMapOpen]);
 
   // Derive AES-GCM key whenever circle credentials change
   useEffect(() => {
@@ -467,6 +479,7 @@ export default function App() {
   }, [isMapOpen, isSharingLocation, gpsAttemptNonce, circleCreds.circleCode, clientId]);
 
   const handleUnlock = () => {
+    startBackgroundMusic(soundEnabled);
     playSpellRevealSound(soundEnabled);
     setWasMischiefManaged(false);
     hasCenteredSelfRef.current = false;
@@ -479,6 +492,7 @@ export default function App() {
   };
 
   const handleMischiefManaged = () => {
+    stopBackgroundMusic();
     playMischiefManagedSound(soundEnabled);
 
     if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
